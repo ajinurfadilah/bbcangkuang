@@ -30,7 +30,7 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 .refundbox{display:none;margin:12px 0 18px;padding:14px;background:#f7faf7;border:1px solid var(--line);border-radius:13px}.refundbox.show{display:block}
 .expense{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.expense .field{margin:0}.expense button{height:46px}
 .small{font-size:12px;color:var(--muted)}.summary{background:#f7faf7;border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0}.summary strong{color:var(--navy)}
-.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#173d27;color:#e5eee5;padding:16px;border-radius:13px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:65vh;overflow:auto}
+.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#173d27;color:#e5eee5;padding:16px;border-radius:13px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:40vh;overflow:auto}
 .notice{padding:12px;border-radius:10px;background:#edf5e9;color:#315f37;font-size:12px;line-height:1.5;margin:12px 0}
 footer{text-align:center;color:#819482;font-size:11px;margin-top:15px}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.expense{grid-template-columns:1fr 1fr}.expense button{grid-column:2;justify-self:end}.card{padding:16px}}
@@ -64,7 +64,7 @@ function show(){
  if(step===0){
  shell('Tanggal & penjualan','Pilih tanggal laporan, lalu masukkan angka penjualan. Gunakan angka saja; pemisah ribuan akan ditangani otomatis.',`
  <div class="field"><label for="date">Tanggal laporan</label><input id="date" type="date" value="${state.date}"></div>
- <div class="field"><label for="creator">Nama pembuat laporan</label><input id="creator" type="text" value="${esc(state.creator)}" placeholder="Contoh : Aji"></div>
+ <div class="field"><label for="creator">Nama pembuat laporan</label><input id="creator" type="text" value="${esc(state.creator)}" placeholder="Contoh: Aji"></div>
  <div class="grid"><div class="field"><label>Cash</label>${moneyInput('cash',state.cash)}</div><div class="field"><label>Debit BCA</label>${moneyInput('debit',state.debit)}</div></div>
  <div class="section-title">Penjualan per kanal</div><p class="small">Isi nilai dari Apk Accurate dan aplikasi masing-masing. Boleh dikosongkan jika tidak ada.</p>
  ${platforms.map(([key,label])=>`<div class="platform"><h3>${label}</h3><div class="grid"><div><label>Apk Accurate</label>${moneyInput('p_'+key+'_acc',state.platforms[key]?.acc)}</div><div><label>Apk ${label}</label>${moneyInput('p_'+key+'_app',state.platforms[key]?.app)}</div></div></div>`).join('')}
