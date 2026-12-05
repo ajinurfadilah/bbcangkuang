@@ -64,7 +64,7 @@ function show(){
  if(step===0){
  shell('Tanggal & penjualan','Pilih tanggal laporan, lalu masukkan angka penjualan. Gunakan angka saja; pemisah ribuan akan ditangani otomatis.',`
  <div class="field"><label for="date">Tanggal laporan</label><input id="date" type="date" value="${state.date}"></div>
- <div class="field"><label for="creator">Nama pembuat laporan</label><input id="creator" type="text" value="${esc(state.creator)}" placeholder="contoh : Aji"></div>
+ <div class="field"><label for="creator">Nama pembuat laporan</label><input id="creator" type="text" value="${esc(state.creator)}" placeholder="Contoh : Aji"></div>
  <div class="grid"><div class="field"><label>Cash</label>${moneyInput('cash',state.cash)}</div><div class="field"><label>Debit BCA</label>${moneyInput('debit',state.debit)}</div></div>
  <div class="section-title">Penjualan per kanal</div><p class="small">Isi nilai dari Apk Accurate dan aplikasi masing-masing. Boleh dikosongkan jika tidak ada.</p>
  ${platforms.map(([key,label])=>`<div class="platform"><h3>${label}</h3><div class="grid"><div><label>Apk Accurate</label>${moneyInput('p_'+key+'_acc',state.platforms[key]?.acc)}</div><div><label>Apk ${label}</label>${moneyInput('p_'+key+'_app',state.platforms[key]?.app)}</div></div></div>`).join('')}
@@ -79,7 +79,7 @@ function show(){
  }else if(step===2){
  shell('Pencapaian','Masukkan pencapaian sampai tanggal sebelumnya. Sistem akan menambahkan total sales hari ini secara otomatis untuk menghitung pencapaian terbaru.',`
  <div class="summary">Target sales: <strong>Rp.${rupiah(SETTINGS.targetSales)}</strong><br>Tanggal laporan: <strong>${dateText(state.date)}</strong><br>Tanggal pencapaian: <strong>${dateText(shiftDate(state.date,-1))}</strong></div>
- <div class="field"><label>Pencapaian sampai tanggal ${state.date?new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(shiftDate(state.date,-1)+'T12:00:00')).toUpperCase():'sebelumnya'}</label>${moneyInput('achievement',state.achievement)}</div>
+ <div class="field"><label>Pencapaian di tanggal ${state.date?new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(shiftDate(state.date,-1)+'T12:00:00')).toUpperCase():'sebelumnya'}</label>${moneyInput('achievement',state.achievement)}</div>
  ${nav()}`);
  }else if(step===3){
  shell('Update cash drawer','Nilai dasar cash drawer diisi Rp200.000. Kamu bisa mengubahnya jika diperlukan.',`
