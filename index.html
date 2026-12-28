@@ -39,13 +39,13 @@ footer{text-align:center;color:#819482;font-size:11px;margin-top:15px}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.expense{grid-template-columns:1fr 1fr}.expense button{grid-column:2;justify-self:end}.card{padding:16px}}
 
 #loadingOverlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(12,25,16,.42);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:20px}
-#loadingOverlay.show{display:flex}.loading-card{background:rgba(255,255,255,.94);border-radius:18px;padding:22px 30px;text-align:center;box-shadow:0 12px 40px #0003;min-width:220px}.loading-card img{width:76px;height:76px;object-fit:contain}.loading-card p{margin:10px 0 0;font-weight:700;color:#174526;font-size:13px}.loading-card button{display:none;margin:14px auto 0;padding:9px 18px;border:0;border-radius:9px;background:#176b38;color:#fff;font-weight:700}.loading-card button.show{display:block}
+#loadingOverlay.show{display:flex}.loading-card{background:rgba(255,255,255,.94);border-radius:18px;padding:22px 30px;text-align:center;box-shadow:0 12px 40px #0003;min-width:220px}.loading-card img{width:200px;height:200px;object-fit:contain}.loading-card p{margin:10px 0 0;font-weight:700;color:#174526;font-size:13px}.loading-card button{display:none;margin:14px auto 0;padding:9px 18px;border:0;border-radius:9px;background:#176b38;color:#fff;font-weight:700}.loading-card button.show{display:block}
 .mode-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}.mode-row .btn{padding:9px 12px;font-size:12px}
 </style>
 </head>
 <body>
 <header><div class="brand"><h1>Daily Sales Report</h1><p>Form input Daily Sales · Burger Bangor Cangkuang</p></div></header>
-<div id="loadingOverlay" aria-live="polite"><div class="loading-card"><img src="loading.gif" alt="Memuat"><p id="loadingText">Memuat data...</p><button type="button" id="loadingRetry" onclick="loadSheetBalance()">Coba lagi</button></div></div>
+<div id="loadingOverlay" aria-live="polite"><div class="loading-card"><img src="spongebob.gif" alt="Memuat"><p id="loadingText">Memuat data...</p><button type="button" id="loadingRetry" onclick="loadSheetBalance()">Coba lagi</button></div></div>
 <main>
  <div class="progress"><div id="progressBar"></div></div>
  <section class="card" id="app"></section>
